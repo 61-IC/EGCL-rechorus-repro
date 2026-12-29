@@ -1,7 +1,7 @@
 # EGCL 在 ReChorus 框架上的复现与对比
 
 理论课期末大作业。选题论文：**EGCL: An Effective and Efficient Graph Contrastive Learning
-Framework for Social Recommendation**（TOIS 2026，社交推荐）。
+Framework for Social Recommendation**。
 
 本仓库基于 [ReChorus](https://github.com/THUDM/ReChorus) 推荐系统框架，以 PyTorch 复现 EGCL，
 并实现两个社交推荐基线（SocialMF、DiffNet），在 **Ciao** 与 **FilmTrust** 两个含信任边的社交数据集上对比。
@@ -92,7 +92,7 @@ python main.py --model_name EGCL --emb_size 32 --n_layers 2 --tau 0.05 --lr 1e-3
 
 > 上述为本机真实跑出的早期指标；论文公开表中 EGCL 领先基线，两者对照与差距分析见复现报告第五章。
 
-## 7. 复现简化点与局限（如实说明）
+## 7. 复现简化点与局限
 
 1. **双层优化**：官方实现为权重生成器与模型参数两套优化器顺序更新；本复现按框架 BaseRunner
    的单优化器契约，退化为单一优化器统一更新全部参数，自适应正样本权重缺少显式约束。
@@ -103,7 +103,7 @@ python main.py --model_name EGCL --emb_size 32 --n_layers 2 --tau 0.05 --lr 1e-3
    调优尝试（降对比系数、δ 加上界）未改善 Ciao 指标，瓶颈主要在骨干泛化与实现完整度；
    完整 SOTA 表现需 GPU、更长训练与完整模块实现后才能复现。
 
-## 8. 待补信息（提交前填写）
+## 8. 信息
 
-- 仓库链接（GitHub/Gitee）：______
-- 小组编号、组员姓名：______
+- 仓库链接：https://github.com/61-IC/EGCL-rechorus-repro
+- 小组编号、组员姓名、学号：53_刘诗怡_24334084
